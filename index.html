@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh Mục Website</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #16a34a;
+      --info: #0284c7;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+    }
+
+    .app {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-muted);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    /* Sync status bar */
+    .sync-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.85rem;
+    }
+
+    .sync-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #94a3b8;
+      flex-shrink: 0;
+    }
+
+    .status-dot.online {
+      background: var(--success);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+    }
+
+    .status-dot.syncing {
+      background: var(--info);
+    }
+
+    .status-dot.error {
+      background: var(--danger);
+    }
+
+    /* Search & Filter bar */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-sm);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 0.95rem;
+    }
+
+    .count-badge {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Grid danh sách web */
+    .site-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .site-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .site-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .site-link-area {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .avatar-box {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 12px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-fallback {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 1.35rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .site-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .site-card:hover .site-name {
+      color: var(--accent);
+    }
+
+    .site-url {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: -6px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-icon {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+
+    .btn-icon:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-icon.delete {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .btn-icon.delete:hover {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius-lg);
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state strong {
+      color: var(--text);
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    /* Modal thêm / sửa web */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
+      overflow: hidden;
+      animation: popIn 0.16s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      font-size: 1.2rem;
+    }
+
+    .close-btn:hover {
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+
+    .modal-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field input[type="text"],
+    .field input[type="url"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .avatar-picker {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar-preview {
+      width: 76px;
+      height: 76px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.3rem;
+    }
+
+    .avatar-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-inputs {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .file-upload-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      border: 1px dashed #94a3b8;
+      background: var(--surface-muted);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .file-upload-label:hover {
+      background: #e2e8f0;
+      border-color: var(--accent);
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background: #fafbfc;
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 600px) {
+      body {
+        padding: 16px 12px 36px;
+      }
+
+      .brand h1 {
+        font-size: 1.3rem;
+      }
+
+      .toolbar {
+        width: 100%;
+      }
+
+      .toolbar .btn-primary {
+        flex: 1;
+      }
+
+      .site-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .site-card {
+        padding: 12px;
+        border-radius: 14px;
+        gap: 10px;
+      }
+
+      .site-name {
+        font-size: 0.92rem;
+      }
+
+      button {
+        padding: 9px 13px;
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .site-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Danh Mục Website</h1>
+        <p>Lưu nhanh tên web, liên kết và ảnh đại diện</p>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="btn-ghost" onclick="exportSites()">Xuất JSON</button>
+        <button type="button" class="btn-ghost" onclick="document.getElementById('importInput').click()">Nhập JSON</button>
+        <input type="file" id="importInput" accept=".json" style="display:none" onchange="importSites(event)">
+        <button type="button" class="btn-primary" onclick="openModal()">+ Thêm web</button>
+      </div>
+    </header>
+
+    <div class="sync-bar">
+      <div class="sync-status">
+        <span class="status-dot" id="syncDot"></span>
+        <span id="syncText">Đang khởi tạo Firebase...</span>
+      </div>
+      <button type="button" class="btn-ghost btn-sm" id="pushCloudBtn" onclick="pushLocalToCloud()">↑ Đẩy lên Cloud</button>
+    </div>
+
+    <div class="controls">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="searchInput" placeholder="Tìm theo tên web hoặc đường dẫn..." oninput="renderSites()">
+      </div>
+      <div class="count-badge" id="siteCount">0 website</div>
+    </div>
+
+    <main class="site-grid" id="siteGrid"></main>
+  </div>
+
+  <!-- Modal Thêm / Sửa Web -->
+  <div class="modal-backdrop" id="siteModal" onclick="handleBackdropClick(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Thêm website</h2>
+        <button type="button" class="close-btn" onclick="closeModal()" aria-label="Đóng">✕</button>
+      </div>
+      <form id="siteForm" onsubmit="saveSite(event)">
+        <div class="modal-body">
+          <input type="hidden" id="siteId">
+
+          <div class="field">
+            <label for="siteName">Tên web *</label>
+            <input type="text" id="siteName" placeholder="Ví dụ: GitHub, YouTube, Notion..." required oninput="updatePreview()">
+          </div>
+
+          <div class="field">
+            <label for="siteUrl">Địa chỉ web (URL)</label>
+            <input type="text" id="siteUrl" placeholder="Ví dụ: https://github.com">
+            <span class="hint">Tùy chọn — nếu có, bấm vào thẻ web sẽ mở liên kết này.</span>
+          </div>
+
+          <div class="field">
+            <label>Ảnh đại diện</label>
+            <div class="avatar-picker">
+              <div class="avatar-preview" id="avatarPreview">W</div>
+              <div class="avatar-inputs">
+                <label class="file-upload-label" for="avatarFile">
+                  📷 Chọn ảnh từ thiết bị
+                </label>
+                <input type="file" id="avatarFile" accept="image/*" style="display:none" onchange="handleImageUpload(event)">
+                <input type="text" id="avatarUrl" placeholder="Hoặc dán link ảnh (https://...)" oninput="updatePreview()">
+              </div>
+            </div>
+            <span class="hint">Nếu để trống ảnh, hệ thống sẽ tự tạo biểu tượng chữ cái đầu của tên web.</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost" onclick="closeModal()">Hủy</button>
+          <button type="submit" class="btn-primary">Lưu lại</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      writeBatch
+    } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBS3OhPetlydsq-wzGVhSujEnd--f2O3FY",
+      authDomain: "webapp-god.firebaseapp.com",
+      projectId: "webapp-god",
+      storageBucket: "webapp-god.firebasestorage.app",
+      messagingSenderId: "699834314002",
+      appId: "1:699834314002:web:6c683a47da2dacffa6d7cb"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const COLLECTION_NAME = 'websites';
+    const STORAGE_KEY = 'web_bookmarks_simple_v1';
+
+    let sites = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    let uploadedImageData = '';
+
+    function setSyncStatus(state, message) {
+      const dot = document.getElementById('syncDot');
+      const text = document.getElementById('syncText');
+      dot.className = 'status-dot' + (state ? ` ${state}` : '');
+      text.textContent = message;
+    }
+
+    function saveToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sites));
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[char]));
+    }
+
+    function normalizeUrl(url) {
+      const trimmed = String(url || '').trim();
+      if (!trimmed) return '';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return 'https://' + trimmed;
+    }
+
+    function getInitial(name) {
+      const clean = String(name || '').trim();
+      return clean ? clean.charAt(0).toUpperCase() : 'W';
+    }
+
+    async function syncSiteToCloud(siteItem) {
+      setSyncStatus('syncing', 'Đang đồng bộ lên Firestore...');
+      await setDoc(doc(db, COLLECTION_NAME, String(siteItem.id)), {
+        id: Number(siteItem.id),
+        name: siteItem.name,
+        url: siteItem.url || '',
+        avatar: siteItem.avatar || '',
+        updatedAt: siteItem.updatedAt || Date.now()
+      }, { merge: true });
+      setSyncStatus('online', `Đã đồng bộ Cloud (${firebaseConfig.projectId})`);
+    }
+
+    async function deleteSiteFromCloud(id) {
+      setSyncStatus('syncing', 'Đang xóa trên Firestore...');
+      await deleteDoc(doc(db, COLLECTION_NAME, String(id)));
+      setSyncStatus('online', `Đã đồng bộ Cloud (${firebaseConfig.projectId})`);
+    }
+
+    window.pushLocalToCloud = async function() {
+      if (!sites.length) {
+        alert('Danh sách hiện đang trống.');
+        return;
+      }
+      try {
+        setSyncStatus('syncing', `Đang đẩy ${sites.length} website lên Cloud...`);
+        const batch = writeBatch(db);
+        sites.forEach((item, idx) => {
+          const ref = doc(db, COLLECTION_NAME, String(item.id));
+          batch.set(ref, {
+            id: Number(item.id),
+            name: item.name,
+            url: item.url || '',
+            avatar: item.avatar || '',
+            updatedAt: item.updatedAt || (Date.now() - idx)
+          }, { merge: true });
+        });
+        await batch.commit();
+        setSyncStatus('online', `Đã đồng bộ Cloud (${firebaseConfig.projectId})`);
+        alert('Đã đẩy dữ liệu lên Firebase thành công!');
+      } catch (err) {
+        setSyncStatus('error', `Lỗi đẩy dữ liệu: ${err.message}`);
+        alert('Lỗi khi đẩy lên Cloud: ' + err.message);
+      }
+    };
+
+    window.openModal = function(editId = null) {
+      const modal = document.getElementById('siteModal');
+      const form = document.getElementById('siteForm');
+      form.reset();
+      uploadedImageData = '';
+
+      if (editId !== null) {
+        const item = sites.find(s => String(s.id) === String(editId));
+        if (!item) return;
+        document.getElementById('modalTitle').textContent = 'Chỉnh sửa website';
+        document.getElementById('siteId').value = item.id;
+        document.getElementById('siteName').value = item.name;
+        document.getElementById('siteUrl').value = item.url || '';
+        if (item.avatar && item.avatar.startsWith('data:image/')) {
+          uploadedImageData = item.avatar;
+          document.getElementById('avatarUrl').value = '';
+        } else {
+          document.getElementById('avatarUrl').value = item.avatar || '';
+        }
+      } else {
+        document.getElementById('modalTitle').textContent = 'Thêm website';
+        document.getElementById('siteId').value = '';
+      }
+
+      updatePreview();
+      modal.classList.add('active');
+      setTimeout(() => document.getElementById('siteName').focus(), 50);
+    };
+
+    window.closeModal = function() {
+      document.getElementById('siteModal').classList.remove('active');
+    };
+
+    window.handleBackdropClick = function(event) {
+      if (event.target.id === 'siteModal') {
+        closeModal();
+      }
+    };
+
+    window.handleImageUpload = function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxSize = 320;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height && width > maxSize) {
+            height = Math.round((height * maxSize) / width);
+            width = maxSize;
+          } else if (height > maxSize) {
+            width = Math.round((width * maxSize) / height);
+            height = maxSize;
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          uploadedImageData = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById('avatarUrl').value = '';
+          updatePreview();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    };
+
+    window.updatePreview = function() {
+      const name = document.getElementById('siteName').value;
+      const urlAvatar = document.getElementById('avatarUrl').value.trim();
+      const preview = document.getElementById('avatarPreview');
+      const imgSrc = uploadedImageData || urlAvatar;
+
+      if (imgSrc) {
+        preview.innerHTML = `<img src="${escapeHtml(imgSrc)}" alt="Preview" onerror="this.remove(); this.parentElement.textContent='${escapeHtml(getInitial(name))}';">`;
+      } else {
+        preview.textContent = getInitial(name);
+      }
+    };
+
+    window.saveSite = async function(event) {
+      event.preventDefault();
+      const idVal = document.getElementById('siteId').value;
+      const name = document.getElementById('siteName').value.trim();
+      const url = normalizeUrl(document.getElementById('siteUrl').value);
+      const urlAvatar = document.getElementById('avatarUrl').value.trim();
+      const avatar = uploadedImageData || urlAvatar;
+
+      if (!name) return;
+
+      let savedItem;
+      if (idVal) {
+        const idx = sites.findIndex(s => String(s.id) === String(idVal));
+        if (idx !== -1) {
+          savedItem = { ...sites[idx], name, url, avatar, updatedAt: Date.now() };
+          sites[idx] = savedItem;
+        }
+      } else {
+        const newId = Date.now();
+        savedItem = { id: newId, name, url, avatar, updatedAt: newId };
+        sites.unshift(savedItem);
+      }
+
+      saveToStorage();
+      renderSites();
+      closeModal();
+
+      if (savedItem) {
+        try {
+          await syncSiteToCloud(savedItem);
+        } catch (err) {
+          console.error('Cloud sync error:', err);
+          setSyncStatus('error', `Đã lưu máy, lỗi Cloud: ${err.message}`);
+        }
+      }
+    };
+
+    window.deleteSite = async function(id) {
+      if (!confirm('Xóa website này khỏi danh sách?')) return;
+      sites = sites.filter(s => String(s.id) !== String(id));
+      saveToStorage();
+      renderSites();
+
+      try {
+        await deleteSiteFromCloud(id);
+      } catch (err) {
+        console.error('Cloud delete error:', err);
+        setSyncStatus('error', `Đã xóa máy, lỗi Cloud: ${err.message}`);
+      }
+    };
+
+    window.renderSites = function() {
+      const grid = document.getElementById('siteGrid');
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = sites.filter(s =>
+        s.name.toLowerCase().includes(keyword) ||
+        (s.url || '').toLowerCase().includes(keyword)
+      );
+
+      document.getElementById('siteCount').textContent = `${filtered.length} website`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <strong>Chưa có website nào</strong>
+            <span>Nhấn nút <b>+ Thêm web</b> ở góc trên để tạo danh mục đầu tiên.</span>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(site => {
+        const initial = escapeHtml(getInitial(site.name));
+        const avatarHtml = site.avatar
+          ? `<img src="${escapeHtml(site.avatar)}" alt="${escapeHtml(site.name)}" onerror="this.replaceWith(Object.assign(document.createElement('div'), {className:'avatar-fallback', textContent:'${initial}'}))">`
+          : `<div class="avatar-fallback">${initial}</div>`;
+
+        const linkOpen = site.url
+          ? `<a class="site-link-area" href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer">`
+          : `<div class="site-link-area">`;
+        const linkClose = site.url ? `</a>` : `</div>`;
+
+        return `
+          <article class="site-card">
+            ${linkOpen}
+              <div class="avatar-box">${avatarHtml}</div>
+              <div class="site-name">${escapeHtml(site.name)}</div>
+              ${site.url ? `<div class="site-url">${escapeHtml(site.url.replace(/^https?:\/\//i, ''))}</div>` : ''}
+            ${linkClose}
+            <div class="card-actions">
+              <button type="button" class="btn-icon" onclick="openModal(${site.id})">Sửa</button>
+              <button type="button" class="btn-icon delete" onclick="deleteSite(${site.id})">Xóa</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    };
+
+    window.exportSites = function() {
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(sites, null, 2));
+      const a = document.createElement('a');
+      a.href = dataStr;
+      a.download = `danh-muc-web-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+
+    window.importSites = async function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed)) {
+            alert('File JSON không hợp lệ.');
+            return;
+          }
+          sites = parsed.map((item, index) => ({
+            id: Number(item.id) || (Date.now() + index),
+            name: String(item.name || '').trim() || 'Website',
+            url: normalizeUrl(item.url || ''),
+            avatar: String(item.avatar || '').trim(),
+            updatedAt: item.updatedAt || (Date.now() - index)
+          }));
+          saveToStorage();
+          renderSites();
+          await window.pushLocalToCloud();
+        } catch (err) {
+          alert('Lỗi đọc file: ' + err.message);
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    };
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    renderSites();
+
+    onSnapshot(
+      collection(db, COLLECTION_NAME),
+      (snapshot) => {
+        const cloudSites = [];
+        snapshot.forEach(docSnap => {
+          const d = docSnap.data();
+          const numId = Number(d.id || docSnap.id);
+          cloudSites.push({
+            id: Number.isNaN(numId) ? Date.now() : numId,
+            name: String(d.name || '').trim() || 'Website',
+            url: normalizeUrl(d.url || ''),
+            avatar: String(d.avatar || '').trim(),
+            updatedAt: d.updatedAt || 0
+          });
+        });
+        cloudSites.sort((a, b) => (b.updatedAt || b.id) - (a.updatedAt || a.id));
+        sites = cloudSites;
+        saveToStorage();
+        renderSites();
+        setSyncStatus('online', `Đã đồng bộ Cloud (${firebaseConfig.projectId})`);
+      },
+      (err) => {
+        console.error('Firestore snapshot error:', err);
+        setSyncStatus('error', `Lỗi kết nối Cloud: ${err.message}`);
+      }
+    );
+  </script>
+</body>
+</html>
